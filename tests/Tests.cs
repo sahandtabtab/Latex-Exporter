@@ -112,7 +112,15 @@ x^3 &= 1\\
             var mixed = engine.Render(label);
             Check(Math.Abs(mixed.Bounds.Width - text.Bounds.Width) < .05 && mixed.Bounds.Height > aligned.Bounds.Height,
                 "Double-dollar display fits under the text with numbered align");
-            Check(LabelSpec.FromSvg(mixed.Svg(label)).Source == label.Source, "Keep original display delimiters in SVG");
+            // XML readers normalize line endings to LF. A Windows checkout
+            // can compile this multiline literal with CRLF instead.
+            foreach (string newline in new[] { "\n", "\r\n" })
+            {
+                var input = label.Clone();
+                input.Source = label.Source.Replace("\r\n", "\n").Replace("\n", newline);
+                var restored = LabelSpec.FromSvg(mixed.Svg(input));
+                Check(restored.Source == input.Source.Replace("\r\n", "\n"), "Keep original display delimiters in SVG");
+            }
             editor.ShowFigure(mixed);
             Click(window, "Fit");
             Capture(editor, "mixed-display", 688, 780);
