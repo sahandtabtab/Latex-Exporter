@@ -10,9 +10,9 @@
 
 The build uses Windows’ built-in PowerShell, curl and .NET Framework. The EXE runs offline on its own, without Python or a LaTeX installation.
 
-## Make an Inkscape label
+## Make an SVG label
 
-1. Type mixed text and math, for example `Voltage $V_\eta$ between leads`.
+1. Type mixed text and math, for example `Fidelity $\Phi = \lvert\operatorname{Tr}[U^\dagger V]\rvert^2/4$`.
 2. Choose the font, size and color. Preview zoom leaves the output size unchanged.
 3. Click **Copy to SVG** and paste into Inkscape with **Ctrl+V**. The label appears as grouped vector paths.
 
@@ -20,7 +20,7 @@ For a transparent image, select **PNG**, set the DPI and click **Copy PNG**.
 
 **Enter** adds a line. **Ctrl+Enter** applies edits in the LaTeX box. **Ctrl+Shift+Enter** copies. **Ctrl+S** saves a file.
 
-**SVGs include your LaTeX and custom preamble.** Review them before sharing. The app saves settings and history beside the EXE. Only render trusted LaTeX.
+**SVGs include your LaTeX and custom preamble.** Review them before sharing. The app saves settings and history beside the EXE.
 
 [MIT license](LICENSE) · [Third-party notices](NOTICE.md)
 
