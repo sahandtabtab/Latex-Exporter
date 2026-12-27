@@ -1,5 +1,7 @@
 LaTeX Exporter  ·  Windows x64
 
+The MIT license covers the original LaTeX Exporter code and documentation. The components downloaded during the build retain their own licenses.
+
 In the LaTeX box, Enter adds a line and Ctrl+Enter applies edits. Ctrl+Shift+Enter copies your label as SVG outlines or a transparent PNG. Ctrl+S saves the selected format. Ctrl+H opens history and style presets. Ctrl+comma opens advanced settings.
 
 The app runs an unmodified, separate XeTeX process from TeX Live 2026 for Windows. The build uses revision 77973 of the xetex.windows and kpathsea.windows packages, including ICU data and the Microsoft Visual C++ runtime supplied by TeX Live. See the XeTeX and GNU Lesser General Public License notices below. Source and license information for the TeX Live components is available at https://www.tug.org/texlive/ and https://github.com/TeX-Live/texlive-source. The archived binaries are available at https://texlive.info/tlnet-archive/2026/03/15/tlnet/archive/.

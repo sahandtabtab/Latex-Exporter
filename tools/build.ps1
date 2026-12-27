@@ -21,7 +21,7 @@ $options = @('/nologo','/platform:x64','/optimize+','/codepage:65001','/resource
 $options += '/resource:src\Worker.tex,Worker.tex'
 if (Test-Path src\Main.xaml) { $options += '/resource:src\Main.xaml,Main.xaml' }
 if (Test-Path NOTICE.md) {
-    $notices = @(Get-Content -LiteralPath NOTICE.md -Raw -Encoding UTF8)
+    $notices = @(Get-Content -LiteralPath LICENSE,NOTICE.md -Raw -Encoding UTF8)
     foreach ($license in (Get-ChildItem -LiteralPath licenses -File -Filter '*.txt' | Sort-Object Name)) {
         $notices += $license.BaseName
         $notices += Get-Content -LiteralPath $license.FullName -Raw -Encoding UTF8
