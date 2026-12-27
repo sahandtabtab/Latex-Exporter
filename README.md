@@ -14,7 +14,7 @@ The build uses Windows’ built-in PowerShell, curl and .NET Framework. The EXE 
 
 1. Type mixed text and math, for example `Fidelity $\Phi = \lvert\operatorname{Tr}[U^\dagger V]\rvert^2/4$`.
 2. Choose the font, size and color. Preview zoom leaves the output size unchanged.
-3. Click **Copy to SVG** and paste into Inkscape with **Ctrl+V**. The label appears as grouped vector paths.
+3. Click **Copy to SVG**, then press **Ctrl+V** in an editor that supports pasting SVG.
 
 For a transparent image, select **PNG**, set the DPI and click **Copy PNG**.
 
