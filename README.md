@@ -20,7 +20,13 @@ For a transparent image, select **PNG**, set the DPI and click **Copy PNG**.
 
 **Enter** adds a line. **Ctrl+Enter** applies edits in the LaTeX box. **Ctrl+Shift+Enter** copies. **Ctrl+S** saves a file.
 
-**SVGs include your LaTeX and custom preamble.** Review them before sharing. The app saves settings and history beside the EXE.
+## Edit a label again
+
+Open **History → From SVG file…** and select the saved SVG. Or copy the label as SVG in your editor, then choose **History → From clipboard**.
+
+The label’s SVG group stores the LaTeX source, custom preamble and formatting as Base64-encoded XML in `data-latex-exporter`. **Review the source and preamble before sharing.** Recovery works only if your editor preserves this attribute.
+
+The app saves settings and history beside the EXE.
 
 [MIT license](LICENSE) · [Third-party notices](NOTICE.md)
 
