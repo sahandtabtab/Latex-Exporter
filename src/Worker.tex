@@ -1,0 +1,29 @@
+% A new process loads the fonts and preamble once. Block on stdin between
+% requests. Each UTF-8 line uses U+2028 for embedded line breaks. Retokenize
+% it as a TeX file, preserving normal comments, paragraphs and control words.
+% One extra, invisible page pushes the preceding page through both the TeX
+% and C runtime buffers. Xdv.Pages skips the marker and its end-of-page byte.
+\def\labelPadding{0123456789abcdef}
+\count255=9
+\loop\edef\labelPadding{\labelPadding\labelPadding}%
+  \advance\count255 by -1\ifnum\count255>0\repeat
+\edef\labelBaseline{\the\currentgrouplevel:\the\currentiflevel}
+\def\labelLoop{%
+  \edef\labelLevels{\the\currentgrouplevel:\the\currentiflevel}%
+  \ifx\labelLevels\labelBaseline\else\typeout{LabelUnbalanced}\fi
+  \errorstopmode
+  \typeout{LabelReady}%
+  \endlinechar=-1 \readline-1 to \labelRequest
+  \endlinechar=13
+  \nonstopmode
+  \begingroup
+    \setcounter{page}{1}%
+    \setcounter{equation}{0}%
+    \newlinechar="2028 %
+    \expandafter\scantokens\expandafter{\labelRequest}%
+    \newlinechar=10 %
+    \clearpage
+  \endgroup
+  \csname tex_shipout:D\endcsname\hbox{\special{LabelFlush:\labelPadding}}%
+  \labelLoop}
+\labelLoop

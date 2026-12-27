@@ -1,0 +1,21 @@
+% XeTeX format for the fixed label preamble. Load it once during packaging.
+% Use metric-only Computer Modern while loading packages. Native OpenType
+% fonts cannot be saved in a XeTeX format and are selected at render time.
+\let\labelDump\dump
+\let\dump\relax
+\input xelatex.ini
+\makeatletter
+\let\labelPickup\pickup@font
+\font\labelmetric=cmr10 at 10pt\relax
+\def\pickup@font{\def\font@name{\labelmetric}}
+\makeatother
+\documentclass{article}
+\usepackage[fleqn]{amsmath}
+\usepackage{amssymb,mathtools}
+\usepackage{fontspec,unicode-math}
+\usepackage{braket,xcolor}
+\makeatletter
+\let\pickup@font\labelPickup
+\makeatother
+\let\dump\labelDump
+\dump

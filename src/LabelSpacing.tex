@@ -1,0 +1,26 @@
+% Keep the generous line width for unwrapped text. The pinned amsmath
+% version normally spreads equation columns and tags across that entire
+% line. Reuse its exact tag measurements and align the numbers locally.
+\makeatletter
+\newdimen\label@maxTag
+\let\label@saveTag\savetaglength@
+\def\savetaglength@{%
+  \ifdim\wdz@>\label@maxTag \global\label@maxTag\wdz@ \fi
+  \label@saveTag}
+\let\label@measure\measure@
+\def\measure@#1{%
+  \global\label@maxTag\z@
+  \label@measure{#1}%
+  \ifnum\xatlevel@>\z@ \global\alignsep@=2em\relax \fi
+  \global\tagshift@=\dimexpr-\label@maxTag-1em\relax}
+\let\label@gmeasure\gmeasure@
+\def\gmeasure@#1{%
+  \global\label@maxTag\z@
+  \label@gmeasure{#1}%
+  \displaywidth=\dimexpr\totwidth@+\label@maxTag+1em\relax}
+\def\emdf@R{%
+  \restore@hfuzz
+  % Discard the trailing math margin and stretch that normally move a
+  % right-hand equation number out to the edge of the page.
+  \hbox to\displaywidth{\hskip\@mathmargin\unhbox\z@\unskip\unskip\hskip1em\copy4\hfil}}
+\makeatother

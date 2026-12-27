@@ -1,0 +1,10 @@
+/.work/
+/build/
+/dist/
+/cache/
+.latex-session-*/
+LatexExporter.settings.xml
+LatexExporter.settings.xml.*.tmp
+*.user
+*.suo
+__pycache__/
